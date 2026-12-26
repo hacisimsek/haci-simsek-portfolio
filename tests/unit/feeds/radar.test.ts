@@ -80,6 +80,15 @@ describe('radar parsers', () => {
     expect(text.url).toBe('https://lobste.rs/s/def456/monad');
   });
 
+  // Lobsters sends null or an empty string for a text post's url.
+  it('keeps every Lobsters post when one has an empty url', () => {
+    const posts = parseLobsters([lobsters[0], { ...lobsters[1], url: '' }]);
+    expect(posts.map((post) => post.url)).toEqual([
+      'https://jepsen.io/analyses/new-db',
+      'https://lobste.rs/s/def456/monad',
+    ]);
+  });
+
   it('reads the Atom feed and drops entries that are not https', () => {
     const entries = parseSimon(simon);
     expect(entries).toHaveLength(1);
