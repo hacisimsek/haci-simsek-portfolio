@@ -200,7 +200,8 @@ const lobstersSchema = z.array(
   z.object({
     short_id: z.string(),
     title: z.string(),
-    url: z.string(),
+    // null for a text post, which has no link of its own.
+    url: z.string().nullable(),
     score: z.number(),
     comment_count: z.number(),
     created_at: z.string(),
