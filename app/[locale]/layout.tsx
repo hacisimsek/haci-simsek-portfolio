@@ -6,7 +6,6 @@ import { ThemeProvider } from '@/components/theme-provider';
 import React from 'react';
 import Header from '@/components/Header';
 import Spotlight from '@/components/effects/spotlight';
-import MotionProvider from '@/components/providers/motion-provider';
 import SmoothScroll from '@/components/providers/smooth-scroll';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/seo/json-ld';
@@ -105,19 +104,17 @@ export default async function LocaleLayout({
           >
             <ThemeColor />
             <TerminalHost />
-            <MotionProvider>
-              <SmoothScroll />
-              <Spotlight />
-              <div className="app-shell">
-                <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 pt-6 pb-10 sm:px-6 lg:px-8">
-                  <Header />
-                  <main id="main" tabIndex={-1} className="flex-1 outline-none">
-                    {children}
-                  </main>
-                  <Footer />
-                </div>
+            <SmoothScroll />
+            <Spotlight />
+            <div className="app-shell">
+              <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 pt-6 pb-10 sm:px-6 lg:px-8">
+                <Header />
+                <main id="main" tabIndex={-1} className="flex-1 outline-none">
+                  {children}
+                </main>
+                <Footer />
               </div>
-            </MotionProvider>
+            </div>
           </ThemeProvider>
         </NextIntlClientProvider>
         <VercelInsights />
